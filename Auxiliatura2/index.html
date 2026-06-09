@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen / Práctica - Ejercicios 1 y 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            line-height: 1.6;
+        }
+        .seccion {
+            margin-bottom: 40px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            background-color: #fdfdfd;
+        }
+        h2 {
+            color: #333;
+            border-bottom: 2px solid #007BFF;
+            padding-bottom: 5px;
+        }
+        #listaElementos {
+            margin-top: 15px;
+            background-color: #f1f1f1;
+            padding: 20px 40px;
+            border-radius: 5px;
+            max-width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Resolución de Ejercicios</h1>
+
+    <div class="seccion">
+        <h2>Ejercicio 1: Lógica Algorítmica</h2>
+        <p>Abre la <strong>Consola del Navegador</strong> (F12 -> pestaña Consola) para ver el resultado de la descomposición numérica y la suma.</p>
+    </div>
+
+
+    <div class="seccion">
+        <h2>Ejercicio 2: Arreglos y Renderizado del DOM</h2>
+        <input type="text" id="campoTexto" placeholder="Escribe algo aquí...">
+        <button id="btnAgregar">Agregar</button>
+        
+        <ol id="listaElementos"></ol>
+    </div>
+
+    <script>
+        /* --- CÓDIGO DEL EJERCICIO 1 --- */
+        function sumarYDescomponerDigitos(numero) {
+            if (numero < 0 || !Number.isInteger(numero)) {
+                console.log("Por favor, ingresa un número entero positivo.");
+                return 0;
+            }
+
+            let digitos = [];
+            let suma = 0;
+            let temp = numero;
+
+            while (temp > 0) {
+                let digito = temp % 10;
+                digitos.push(digito);
+                suma += digito;
+                temp = Math.floor(temp / 10);
+            }
+
+            console.log(`--- EJERCICIO 1 ---`);
+            console.log(`Número original: ${numero}`);
+            console.log(`Dígitos extraídos:`, digitos);
+            return suma;
+        }
+
+        // Ejecución de prueba automática para el Ejercicio 1 al cargar la página
+        let resultadoSuma = sumarYDescomponerDigitos(4523);
+        console.log(`La suma de los dígitos es: ${resultadoSuma}`);
+        console.log(`-------------------`);
+
+
+        /* --- CÓDIGO DEL EJERCICIO 2 --- */
+        let arregloGlobal = [];
+
+        const campoTexto = document.getElementById('campoTexto');
+        const btnAgregar = document.getElementById('btnAgregar');
+        const listaElementos = document.getElementById('listaElementos');
+
+        btnAgregar.addEventListener('click', function() {
+            let valor = campoTexto.value.trim();
+
+            if (valor === "") {
+                alert("Por favor, escribe algo en el campo de texto.");
+                return;
+            }
+
+            arregloGlobal.push(valor);
+            listaElementos.innerHTML = "";
+
+            arregloGlobal.forEach(function(elemento) {
+                let nuevoLi = document.createElement('li');
+                nuevoLi.textContent = elemento;
+                listaElementos.appendChild(nuevoLi);
+            });
+
+            campoTexto.value = "";
+            campoTexto.focus();
+        });
+    </script>
+
+</body>
+</html>
